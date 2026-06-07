@@ -149,8 +149,7 @@
   }
   h1.hero-name span{
     display:block;
-    -webkit-text-stroke:1px rgba(240,242,245,.2);
-    color:transparent;
+    color:var(--text);
   }
   .hero-title{
     font-family:var(--f-head);font-size:clamp(18px,3vw,26px);
@@ -472,20 +471,7 @@
         <a href="#contact" class="btn-ghost">Get In Touch</a>
       </div>
     </div>
-    <div class="hero-stats">
-      <div class="stat-card">
-        <span class="stat-num">7.91</span>
-        <span class="stat-label">CGPA</span>
-      </div>
-      <div class="stat-card" style="margin-top:2px">
-        <span class="stat-num">1st</span>
-        <span class="stat-label">Hackathon</span>
-      </div>
-      <div class="stat-card" style="margin-top:2px">
-        <span class="stat-num">95.5</span>
-        <span class="stat-label">Intermediate %</span>
-      </div>
-    </div>
+
   </div>
   <div class="scroll-hint">
     <span>Scroll</span>
@@ -966,32 +952,7 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: .12 });
 reveals.forEach(el => obs.observe(el));
 
-// Stat counters
-function animateCount(el, target, decimals = 0) {
-  const dur = 1600;
-  const start = performance.now();
-  function tick(now) {
-    const p = Math.min((now - start) / dur, 1);
-    const ease = 1 - Math.pow(1 - p, 3);
-    el.textContent = (ease * target).toFixed(decimals);
-    if (p < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-}
-const statsObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      document.querySelectorAll('.stat-num').forEach(el => {
-        const raw = el.textContent.trim();
-        if (raw === '7.91')  animateCount(el, 7.91, 2);
-        if (raw === '95.5')  animateCount(el, 95.5, 1);
-      });
-      statsObs.disconnect();
-    }
-  });
-}, { threshold: .5 });
-const heroStats = document.querySelector('.hero-stats');
-if (heroStats) statsObs.observe(heroStats);
+
 </script>
 </body>
 </html>
